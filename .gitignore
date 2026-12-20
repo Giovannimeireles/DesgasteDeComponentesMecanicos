@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Banco de dados local do app (não versionar dados reais no repositório de código)
+dados/*.json
+!dados/.gitkeep
