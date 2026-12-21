@@ -24,8 +24,10 @@ No banco, cada registro é guardado como JSON numa coluna `dados`: um campo novo
 2. Eixo do tempo: **dias corridos** desde o início do ciclo ou **horas de operação** (horímetro − horímetro inicial),
    conforme a base da peça. Na base horas, a data aproximada vem do ritmo de uso medido
    (horas rodadas ÷ dias corridos entre a primeira e a última medida do ciclo).
-   Ajuste por **mínimos quadrados** de uma reta (valor × tempo). Com 6 ou mais medições, uma curva de 2º grau é usada
-   se explicar os dados claramente melhor (R² ajustado ≥ 0,90 e erro 40% menor).
+   Ajuste por **mínimos quadrados** de uma reta (valor × tempo). Com 4 ou mais medidas, uma curva de 2º grau é usada
+   se for claramente melhor (R² ajustado ≥ 0,90 e erro não explicado 40% menor) **e** passar na trava de segurança:
+   a curva precisa continuar desgastando até chegar ao limite (sem "virar") e não pode prever o limite em menos de
+   20% do tempo previsto pela reta. Caso contrário, fica a reta. A tela mostra qual foi usada ("Tendência: ...").
 3. **Data limite** = quando a curva cruza o limite. **Faixa provável** = intervalo de confiança de 90% da reta
    (a partir de 3 medições).
 4. Com só 1 medição depois de uma troca, usa o ritmo do ciclo anterior.
