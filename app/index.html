@@ -197,7 +197,7 @@ function ajusteLinear(x, y){
   return {modelo:'reta', f, faixa, r2a};
 }
 function ajusteQuadratico(x, y){
-  const n = x.length; if (n < 6) return null;
+  const n = x.length; if (n < 4) return null;
   const u = x.map(t => t/100), S = [0,0,0,0,0], T = [0,0,0];
   for (let i = 0; i < n; i++) for (let k = 0; k <= 4; k++) { S[k] += u[i]**k; if (k <= 2) T[k] += y[i]*u[i]**k; }
   const c = resolver3([[S[0],S[1],S[2]],[S[1],S[2],S[3]],[S[2],S[3],S[4]]], T);
@@ -206,7 +206,7 @@ function ajusteQuadratico(x, y){
   let ssr = 0, sst = 0;
   for (let i = 0; i < n; i++) { ssr += (y[i]-f(x[i]))**2; sst += (y[i]-my)**2; }
   const r2 = sst > 1e-12 ? 1 - ssr/sst : 1;
-  return {modelo:'curva', f, faixa:null, r2a: 1 - (1-r2)*(n-1)/(n-3)};
+  return {modelo:'curva', f, faixa:null, r2a: 1 - (1-r2)*(n-1)/(n-3), c2: c[2]};
 }
 function resolver3(A, b){
   const M = A.map((l,i) => [...l, b[i]]);
@@ -229,6 +229,26 @@ function cruzamento(f, lim, s, inicio, horizonte = 7300){
     a = b;
   }
   return null;
+}
+
+/** A curva só substitui a reta se for claramente melhor E continuar desgastando até o limite. */
+function curvaConfiavel(q, reta, x, lim, s, horas){
+  if (q.r2a < 0.9 || (1 - q.r2a) >= 0.6*(1 - reta.r2a) - 1e-9) return false;      // não é claramente melhor
+  const xl = x[x.length-1], tl = cruzamento(q.f, lim, s, xl, horas ? 175200 : 7300);
+  if (tl == null) return false;                                                   // nunca chega no limite
+  for (let i = 1; i <= 40; i++) {                                                 // não pode "virar" no caminho
+    const t1 = xl + (tl - xl)*(i-1)/40, t2 = xl + (tl - xl)*i/40;
+    if (s*(q.f(t2) - q.f(t1)) < 0) return false;
+  }
+  const tr = cruzamento(reta.f, lim, s, xl, horas ? 175200 : 7300);
+  if (tr != null && (tl - xl) < 0.2*(tr - xl)) return false;                      // aceleração exagerada
+  return true;
+}
+function textoTendencia(r){
+  if (!r.aj) return '';
+  if (r.aj.modelo === 'curva') return (r.s*r.aj.c2 > 0) ? 'curva (desgaste acelerando)' : 'curva (desgaste desacelerando)';
+  if (r.aj.modelo === 'peça anterior') return 'ritmo da peça anterior (só 1 medida desde a troca)';
+  return 'reta (ritmo constante)';
 }
 
 function analisar(a, hj = hoje()){
@@ -256,7 +276,7 @@ function analisar(a, hj = hoje()){
 
   let aj = ajusteLinear(x, y);
   const q = ajusteQuadratico(x, y);
-  if (aj && q && q.r2a >= 0.9 && (1 - q.r2a) < 0.6*(1 - aj.r2a) - 1e-9) aj = q;
+  if (aj && q && curvaConfiavel(q, aj, x, lim, s, horas)) aj = q;
   if (!aj && ciclos.length > 1) {          // só 1 medida após a troca: usa o ritmo da peça anterior
     const p = horas ? ciclos[ciclos.length-2].filter(m => num(m.horimetro) != null) : ciclos[ciclos.length-2];
     const ap = p.length > 1 ? ajusteLinear(p.map(m => tempoDe(m, p[0])), p.map(m => m.valor)) : null;
@@ -393,7 +413,8 @@ function corpo(r, s){
   const ult = r.ms.length ? r.ms[r.ms.length-1] : null;
   let h = `<div class="corpo"><p class="frase">${s.frase}</p><p class="nota">${notaTempo(a)}</p>`;
   if (r.aj) h += `<div class="graf">${grafico(r)}</div>
-    <p class="legG"><span>● medidas</span><span style="color:#C2410C">- - tendência</span><span style="color:#C92A2A">— limite · ✕ previsão</span></p>`;
+    <p class="legG"><span>● medidas</span><span style="color:#C2410C">- - tendência</span><span style="color:#C92A2A">— limite · ✕ previsão</span></p>
+    <p class="nota" style="text-align:center;margin-top:0">Tendência: <b>${textoTendencia(r)}</b></p>`;
   if (ult) h += `<p class="ult">Última medida: <b>${fmt(ult.valor)} ${esc(r.un)}</b> em ${fmtData(diaDe(ult.data))}${horas && num(ult.horimetro) != null ? ` · horímetro ${fmt(num(ult.horimetro), 0)} h` : ''}</p>`;
   if (E.troca === id) return h + formTroca(a) + '</div>';
   const rotulo = porComprimento ? `Comprimento de ${a.n_passos || 10} passos (mm)` : `Medida (${esc(r.un)})`;
