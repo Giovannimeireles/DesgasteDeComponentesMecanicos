@@ -345,7 +345,8 @@ function resumo(r){
     quando = `Faltam <b>${fmt(r.horasRest, 0)} h de operação</b> até o limite` +
       (r.dataLim != null ? `, cerca de <b>${fmtData(r.dataLim)}</b> se a máquina continuar rodando ~${fmt(r.hpd, 0)} h por dia.` : '.');
     detalhe = 'faltam ' + fmt(r.horasRest, 0) + ' h';
-  } else { quando = `Chega no limite em <b>${fmtData(r.dataLim)}</b>.`; detalhe = 'faltam ' + tempoTxt(r.dias); }
+  } else if (r.dias < 1) { quando = `Pela previsão, o limite foi atingido em <b>${fmtData(r.dataLim)}</b>.`; detalhe = 'limite previsto já chegou'; }
+  else { quando = `Chega no limite em <b>${fmtData(r.dataLim)}</b>.`; detalhe = 'faltam ' + tempoTxt(r.dias); }
   if (r.status === 'critico') return {cor:COR.critico, palavra:'TROCAR JÁ', detalhe, frase: quando + ' Trocar a peça.'};
   if (r.status === 'atencao') return {cor:COR.atencao, palavra:'Trocar em breve', detalhe, frase: quando + ' Programe a troca.'};
   return {cor:COR.ok, palavra:'OK', detalhe, frase: quando + ` Próxima medida: ${fmtData(r.proxima)}.`};
