@@ -1,4 +1,4 @@
-# Versão 1.0 (original) — calculadora de desgaste de dente de engrenagem pelo terminal.
+# VERSÃO 1.0 (ORIGINAL) — Calculadora de desgaste de dente de engrenagem de transportador metálico.
 # Mantida apenas como referência histórica. A versão atual é o app web (app.py).
 
 import numpy as np
