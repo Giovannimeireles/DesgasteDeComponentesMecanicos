@@ -13,15 +13,18 @@ Princípio da interface: **uma tela só** — lista de peças → toca na peça 
 novo deve ficar escondido atrás de um link dentro da peça, nunca na frente do mecânico.
 
 ## Dados
-**Peça (ativo):** `id, nome, tipo, unidade, nominal, limite, passo, n_passos` (opcionais: `antecedencia` = 15 dias, `alerta_pct` = 80%)
-**Medida:** `id, ativo_id, data (AAAA-MM-DD), valor, intervencao ("SIM" = peça trocada), leituras`
+**Peça (ativo):** `id, nome, tipo, base ("dias" ou "horas"), unidade, nominal, limite, passo, n_passos` (opcionais: `antecedencia` = 15 dias, `alerta_pct` = 80%)
+**Medida:** `id, ativo_id, data (AAAA-MM-DD), horimetro (h, só na base horas), valor, intervencao ("SIM" = peça trocada), leituras`
 
 No banco, cada registro é guardado como JSON numa coluna `dados`: um campo novo não exige mudar o banco.
 
 ## Como a previsão é calculada
 1. As medições do componente são ordenadas por data e divididas em **ciclos**: cada troca/recuperação começa um ciclo.
    Só o ciclo atual entra na conta.
-2. Ajuste por **mínimos quadrados** de uma reta (valor × dias). Com 6 ou mais medições, uma curva de 2º grau é usada
+2. Eixo do tempo: **dias corridos** desde o início do ciclo ou **horas de operação** (horímetro − horímetro inicial),
+   conforme a base da peça. Na base horas, a data aproximada vem do ritmo de uso medido
+   (horas rodadas ÷ dias corridos entre a primeira e a última medida do ciclo).
+   Ajuste por **mínimos quadrados** de uma reta (valor × tempo). Com 6 ou mais medições, uma curva de 2º grau é usada
    se explicar os dados claramente melhor (R² ajustado ≥ 0,90 e erro 40% menor).
 3. **Data limite** = quando a curva cruza o limite. **Faixa provável** = intervalo de confiança de 90% da reta
    (a partir de 3 medições).

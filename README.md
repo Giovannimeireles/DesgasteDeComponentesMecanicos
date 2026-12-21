@@ -18,11 +18,16 @@ programar a troca** e **quando medir de novo**.
 ## Como funciona para quem usa
 
 1. Abre o link e vê a **lista de peças**, cada uma com uma cor e uma palavra: 🟢 **OK** · 🟠 **Trocar em breve** · 🔴 **TROCAR JÁ** · ⚪ **Meça de novo**.
-2. **Toca na peça**, digita a medida e toca em **Salvar**.
-3. O app responde numa frase: *"Chega no limite em 06/03/2027. Próxima medida: 08/01/2027."*
+2. **Toca na peça**: aparece a previsão numa frase e o **gráfico** (assim que houver 2 medidas).
+3. Informa a **data da medida** (sempre obrigatória), o **horímetro** (se a peça conta horas) e a **medida**, e toca em **Salvar**.
 
 Tudo numa tela só. Dentro de cada peça, links discretos: **Como medir?** (ilustração do método), **Troquei a peça**
-(recomeça a contagem), **Ver gráfico** (histórico, com opção de apagar uma medida errada), **Mediu em outro dia?** e **Editar**.
+(pede a data da troca e recomeça a contagem), **Ver medidas** (histórico, com opção de apagar uma medida errada) e **Editar**.
+
+**Tempo da previsão — escolhido por peça no cadastro, e sempre mostrado na tela:**
+- **Dias corridos** (calendário): conta também os dias com a máquina parada. Para equipamento que roda quase sempre.
+- **Horas de operação** (horímetro): máquina parada não conta. Para equipamento que roda por turno ou para com frequência.
+  O app mostra *"Faltam 3.284 h de operação, cerca de 06/06/2027 se a máquina continuar rodando ~18 h por dia"*.
 
 - Tipos: espessura, diâmetro, corrente (o mecânico digita o comprimento de 10 passos e o app calcula o alongamento),
   folga e qualquer outra medida com limite.
