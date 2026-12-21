@@ -6,7 +6,7 @@ medições manuais feitas em campo.
 O mecânico ou inspetor mede a peça, digita o valor no celular, e o app mostra **quanto tempo falta**, **até quando
 programar a troca** e **quando medir de novo**.
 
-> 🔗 **Link do app:** _(preencher após a publicação — ver [docs/PUBLICAR.md](docs/PUBLICAR.md))_
+> 🔗 **Link do app: https://desgaste-ativos.giovanni-meireles.workers.dev**
 >
 > Este repositório guarda o **código-fonte** do app, para consulta e futuras modificações.
 > Quem usa no dia a dia só precisa do link acima: abre no navegador do celular ou do computador, sem instalar nada.

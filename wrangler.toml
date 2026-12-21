@@ -9,4 +9,4 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 [[d1_databases]]
 binding = "DB"
 database_name = "desgaste-ativos"
-database_id = "COLOQUE_AQUI_O_ID_DO_BANCO_D1"
+database_id = "0cb9cea5-5a4f-49bc-b6c5-66ac8c025135"
