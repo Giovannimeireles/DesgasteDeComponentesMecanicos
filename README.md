@@ -11,22 +11,24 @@ programar a troca** e **quando medir de novo**.
 > Este repositório guarda o **código-fonte** do app, para consulta e futuras modificações.
 > Quem usa no dia a dia só precisa do link acima: abre no navegador do celular ou do computador, sem instalar nada.
 
-| Início | Componente | Medir | Como medir |
-|---|---|---|---|
-| ![](docs/img/inicio.png) | ![](docs/img/componente.png) | ![](docs/img/medir.png) | ![](docs/img/como_medir.png) |
+| Lista de peças | Medir | Como medir |
+|---|---|---|
+| ![](docs/img/lista.png) | ![](docs/img/medir.png) | ![](docs/img/como_medir.png) |
 
-## O que o app faz
+## Como funciona para quem usa
 
-- **Tipos de medição:** espessura (dentes de engrenagem, liners, chapas, martelos), diâmetro (roletes, rolos, eixos),
-  alongamento de corrente, curso do esticador de correia, folga (buchas, mancais) e qualquer outra medida com limite.
-- **Guarda as medições:** uma medição já fica salva. A partir da segunda, aparece a previsão.
-- **Trocas e recuperações** (ex.: solda) reiniciam a contagem, sem misturar com a peça anterior.
-- **Corrente:** o mecânico digita o comprimento sobre N passos e o app calcula o alongamento em %.
-- **Várias leituras** numa medição: o app registra o pior caso.
-- **Cores simples:** 🟢 Em dia · 🟠 Programar troca · 🔴 Trocar já · ⚪ Aguardando medição.
-- **Ajuda dentro do app:** passo a passo de uso e guia ilustrado de como medir cada tipo de componente.
-- **Exporta para o Excel** a situação dos componentes e todas as medições.
-- **Exemplo de demonstração** com dados fictícios (não mistura com os dados reais).
+1. Abre o link e vê a **lista de peças**, cada uma com uma cor e uma palavra: 🟢 **OK** · 🟠 **Trocar em breve** · 🔴 **TROCAR JÁ** · ⚪ **Meça de novo**.
+2. **Toca na peça**, digita a medida e toca em **Salvar**.
+3. O app responde numa frase: *"Chega no limite em 06/03/2027. Próxima medida: 08/01/2027."*
+
+Tudo numa tela só. Dentro de cada peça, links discretos: **Como medir?** (ilustração do método), **Troquei a peça**
+(recomeça a contagem), **Ver gráfico** (histórico, com opção de apagar uma medida errada), **Mediu em outro dia?** e **Editar**.
+
+- Tipos: espessura, diâmetro, corrente (o mecânico digita o comprimento de 10 passos e o app calcula o alongamento),
+  folga e qualquer outra medida com limite.
+- Uma medida já fica salva; a partir da segunda, aparece a previsão.
+- **Baixar planilha (Excel)** no rodapé: todas as peças e medidas para os gestores.
+- Exemplo com dados fictícios para apresentação: abra o link com `?exemplo` no final.
 
 ## Onde fica hospedado
 

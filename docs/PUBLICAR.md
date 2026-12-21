@@ -41,7 +41,7 @@ Alternativa pelo terminal: coloque o ID do banco em `wrangler.toml` e rode `npx 
 
 ## Backup dos dados
 - O D1 guarda automaticamente as versões dos últimos 7 dias (*Time Travel*), dá para voltar no tempo pelo painel.
-- No app: **Ajuda › Levar os dados para o Excel** baixa tudo em planilhas.
+- No app: **Baixar planilha (Excel)**, no rodapé da tela, baixa todas as peças e medidas.
 
 ## Limites do plano gratuito (sobram para uma unidade)
 100 mil acessos por dia, 5 milhões de linhas lidas e 100 mil gravadas por dia, 500 MB de banco.
