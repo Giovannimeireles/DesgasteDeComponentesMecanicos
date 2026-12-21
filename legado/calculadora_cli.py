@@ -1,3 +1,6 @@
+# Versão 1.0 (original) — calculadora de desgaste de dente de engrenagem pelo terminal.
+# Mantida apenas como referência histórica. A versão atual é o app web (app.py).
+
 import numpy as np
 import matplotlib.pyplot as plt
 

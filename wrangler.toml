@@ -1,0 +1,12 @@
+# Configuração para publicar pelo terminal:  npx wrangler deploy
+# (Quem publicar pelo painel do Cloudflare usa o arquivo publicar/worker-completo.js e não precisa deste.)
+name = "desgaste-ativos"
+main = "app/worker.js"
+compatibility_date = "2026-11-01"
+
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "desgaste-ativos"
+database_id = "0cb9cea5-5a4f-49bc-b6c5-66ac8c025135"
