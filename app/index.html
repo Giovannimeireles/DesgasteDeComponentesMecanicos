@@ -512,7 +512,7 @@ function folhaCadastro(){
       campo(`Medida da peça nova (${esc(un)})`, 'nominal', F.tipo === 'espessura' ? 'Ex.: 30' : F.tipo === 'diametro' ? 'Ex.: 127' : F.tipo === 'folga' ? 'Ex.: 0,2' : '') +
       campo(`Trocar quando chegar em (${esc(un)})`, 'limite', F.tipo === 'espessura' ? 'Ex.: 24' : F.tipo === 'diametro' ? 'Ex.: 121' : F.tipo === 'folga' ? 'Ex.: 0,8' : '', 'Limite do fabricante ou do plano de manutenção.');
   return `<div class="painel"><div class="topo"><span>${F.id ? 'Editar peça' : 'Nova peça'}</span><button onclick="fecharFolha()" aria-label="Fechar">✕</button></div>
-    <label>Nome da peça</label><input value="${esc(F.nome || '')}" placeholder="Ex.: EC-01 Corrente do elevador" oninput="E.folha.nome=this.value">
+    <label>Nome da peça</label><input value="${esc(F.nome || '')}" placeholder="Ex.: TAG01 Rolete" oninput="E.folha.nome=this.value">
     <label>O que você mede nela?</label>
     <div class="opcoes">${Object.entries(TIPOS).map(([k, x]) => `<button class="${k === F.tipo ? 'on' : ''}" onclick="E.folha.tipo='${k}';renderFolha()">${x.nome}</button>`).join('')}</div>
     <div class="dica">${t.ex}</div>
@@ -617,16 +617,16 @@ function gerarExemplo(){
   const serie = (a, ini, dias, f, amp, fh) => dias.forEach((d, i) => out.medicoes.push({id: novoId(), ativo_id: a.id, data: isoDe(ini + d), horimetro: fh ? Math.round(fh(ini + d)) : '',
     valor: Math.round((f(d) + (i ? ruido(amp) : 0))*1000)/1000, intervencao: i === 0 ? 'SIM' : '', leituras: '', responsavel: '', obs: '', criado_em: String(i)}));
   const fx = (n, p) => Array.from({length: n}, (_, i) => i*p);
-  let a = peca({nome:'EC-01 Corrente do elevador de canecas', tipo:'corrente', unidade:'%', nominal:0, limite:3, passo:152.4, n_passos:10});
+  let a = peca({nome:'TAG05 Corrente', tipo:'corrente', unidade:'%', nominal:0, limite:3, passo:152.4, n_passos:10});
   serie(a, hj - 275, fx(10, 30), d => .0065*d, .04);
-  a = peca({nome:'MC-02 Coroa do moinho (dente)', tipo:'espessura', unidade:'mm', nominal:28, limite:22});
+  a = peca({nome:'TAG04 Engrenagem', tipo:'espessura', unidade:'mm', nominal:28, limite:22});
   serie(a, hj - 730, fx(13, 60), d => 28 - .0035*d - .0000035*d*d, .05);
-  a = peca({nome:'TC-05 Rolete de carga', tipo:'diametro', unidade:'mm', nominal:127, limite:121});
+  a = peca({nome:'TAG02 Rolete', tipo:'diametro', unidade:'mm', nominal:127, limite:121});
   serie(a, hj - 183, fx(7, 30), d => 127 - .03*d, .08);
-  a = peca({nome:'BR-01 Martelos do britador', tipo:'espessura', unidade:'mm', nominal:90, limite:60, base:'horas'});
+  a = peca({nome:'TAG01 Martelo', tipo:'espessura', unidade:'mm', nominal:90, limite:60, base:'horas'});
   const hor = dia => 15000 + 17*(dia - (hj - 200));          // britador roda ~17 h por dia
   serie(a, hj - 200, fx(7, 20), d => 90 - .21*d, .4, hor); serie(a, hj - 75, [0, 25, 50, 70], d => 86 - .33*d, .4, hor);
-  a = peca({nome:'EX-03 Bucha do mancal do exaustor', tipo:'folga', unidade:'mm', nominal:.25, limite:.8});
+  a = peca({nome:'TAG03 Bucha', tipo:'folga', unidade:'mm', nominal:.25, limite:.8});
   out.medicoes.push({id: novoId(), ativo_id: a.id, data: isoDe(hj - 12), valor: .31, intervencao: '', leituras: '', responsavel: '', obs: '', criado_em: '0'});
   return out;
 }
