@@ -6,16 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#181897">
 <title>Desgaste de Peças</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23181897'/%3E%3Cg transform='translate(2.5 13) scale(.92)' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 9h56v9H16v14l-4 4V18H4z'/%3E%3Cpath fill='%238CC919' d='M24 6h16v15H28v11l-4 4z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-6%20-28%20105%20105%22%3E%3Crect%20x%3D%22-6%22%20y%3D%22-28%22%20width%3D%22105%22%20height%3D%22105%22%20rx%3D%2220%22%20fill%3D%22%23181897%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2235%22%20r%3D%227.6%22%20fill%3D%22%23fff%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M12%2013%2018%203.5V13h69a2%202%200%200%201%202%202v6a2%202%200%200%201-2%202H18v23h-2.2L9%2029.5%204%2026V15a2%202%200%200%201%202-2z%22/%3E%3Cpath%20fill%3D%22%238CC919%22%20stroke%3D%22%23181897%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20d%3D%22M36%203.5%2042%209.5h16a2%202%200%200%201%202%202v13a2%202%200%200%201-2%202H47.5L45%2029.5%2038.2%2046H36z%22/%3E%3Ccircle%20cx%3D%2253.5%22%20cy%3D%2228.6%22%20r%3D%222.7%22%20fill%3D%22%238CC919%22/%3E%3Cpath%20stroke%3D%22%23181897%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20d%3D%22M22%2014v3.5M26%2014v2.5M30%2014v3.5M64%2014v3.5M68%2014v2.5M72%2014v3.5M76%2014v2.5M80%2014v3.5M84%2014v2.5M41%2022v-4.5M45%2022v-3M49%2022v-4.5M53%2022v-3%22/%3E%3C/svg%3E">
 <style>
 :root{--azul:#181897;--verde:#8CC919;--tx:#111827;--mut:#4B5563;--bd:#D1D5DB;--bg:#F3F4F6;--ok:#1B7F33;--at:#B45309;--cr:#B91C1C;--sd:#4B5563}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.4;color:var(--tx);background:var(--bg);-webkit-tap-highlight-color:transparent}
 header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;border-bottom:5px solid var(--verde);padding:.5rem .7rem;padding-top:max(.5rem,env(safe-area-inset-top))}
-.topo{display:flex;align-items:center;gap:.6rem;max-width:860px;min-height:52px;margin:0 auto}
-.topo svg{width:44px;height:28px;flex:0 0 auto}
-.topo span{font-weight:700;font-size:1.12rem;line-height:1.15}
+.topo{display:flex;justify-content:center;align-items:center;min-height:52px;max-width:860px;margin:0 auto}
+.topo.dentro{display:grid;grid-template-columns:104px 1fr 104px}
+.marca{display:flex;align-items:center;justify-content:center;gap:.7rem;font-weight:700;font-size:1.3rem;line-height:1.1;white-space:nowrap}
+.marca svg{height:36px;width:auto;flex:none}
+.dentro .marca{flex-direction:column;gap:.15rem;font-size:1.02rem}.dentro .marca svg{height:28px}
 .voltar{min-width:104px;min-height:52px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:1.2rem;font-weight:700;line-height:1;cursor:pointer}
 main{max-width:620px;margin:0 auto;padding:1rem .85rem 3rem}
 main.larga{max-width:860px}
@@ -76,7 +78,7 @@ input::placeholder{color:#6B7280}input.grande::placeholder{font-size:1.05rem;fon
 .opcoes button.on{border-color:var(--azul);background:var(--verde);color:var(--azul);font-weight:700}.opcoes button.on small{color:var(--azul)}
 .hist{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--bd)}
 .hist .btn{width:auto;margin:0;padding:.4rem .9rem}
-.vazio{text-align:center;padding:1rem .3rem}.vazio>svg{width:150px;height:94px}
+.vazio{text-align:center;padding:1rem .3rem}.vazio>svg{width:190px;height:auto}
 .passos{background:#fff;border-radius:16px;padding:.9rem 1.1rem .9rem 2.3rem;margin:1rem 0;text-align:left}.passos li{margin:.45rem 0}
 .ilus{border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin:.8rem 0}.ilus svg{width:100%;height:auto;display:block}
 .cor{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;margin-right:.55rem;color:#fff;font-weight:700;font-size:1rem}
@@ -605,10 +607,15 @@ let st = {tela: 'lista', n: 0, demo: 0};
 const E = {form: {}, folha: null, busca: '', hist: false, troca: null, horas: null, aviso: ''};
 const rolagem = {};
 
-const PAQ = '<path d="M46 9v4M51 9v4M56 9v4M29 21v-3M33 21v-3M37 21v-3"/>';
-const paquimetro = branco => branco
-  ? `<svg viewBox="0 0 64 40" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Paquímetro"><path d="M4 9h56v9H16v14l-4 4V18H4z"/><path fill="#181897" d="M24 6h16v15H28v11l-4 4z"/>${PAQ}</svg>`
-  : `<svg viewBox="0 0 64 40" fill="none" stroke="#181897" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Paquímetro"><path fill="#fff" d="M4 9h56v9H16v14l-4 4V18H4z"/><path fill="#8CC919" d="M24 6h16v15H28v11l-4 4z"/>${PAQ}</svg>`;
+/* Paquímetro medindo uma peça redonda. corpo = régua e bico fixo; cursor = parte que corre; fundo = cor atrás do desenho */
+const desenhoPaquimetro = (corpo, cursor, peca, fundo) =>
+  `<circle cx="27" cy="35" r="7.6" fill="${peca}"/>` +
+  `<path fill="${corpo}" d="M12 13 18 3.5V13h69a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H18v23h-2.2L9 29.5 4 26V15a2 2 0 0 1 2-2z"/>` +
+  `<path fill="${cursor}" stroke="${fundo}" stroke-width="1.8" stroke-linejoin="round" d="M36 3.5 42 9.5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H47.5L45 29.5 38.2 46H36z"/>` +
+  `<circle cx="53.5" cy="28.6" r="2.7" fill="${cursor}"/>` +
+  `<path stroke="${fundo}" stroke-width="1.5" stroke-linecap="round" d="M22 14v3.5M26 14v2.5M30 14v3.5M64 14v3.5M68 14v2.5M72 14v3.5M76 14v2.5M80 14v3.5M84 14v2.5M41 22v-4.5M45 22v-3M49 22v-4.5M53 22v-3"/>`;
+const paquimetro = branco => `<svg viewBox="2 2 89 46" role="img" aria-label="Paquímetro">${branco
+  ? desenhoPaquimetro('#fff', '#8CC919', '#fff', '#181897') : desenhoPaquimetro('#181897', '#8CC919', '#9AA3C7', '#F3F4F6')}</svg>`;
 
 /* ---------------------------------------------------------------- navegação */
 function aplicar(novo){
@@ -700,7 +707,7 @@ function fraseTendencia(r){
 function render(){
   const foco = document.activeElement && document.activeElement.id;
   if (st.tela === 'peca' && (demo || carregado) && !ativoPorId(st.id)) st = {...st, tela: 'lista'};
-  el('cabecalho').innerHTML = `<div class="topo">${st.tela !== 'lista' ? '<button class="voltar" onclick="voltar()">‹ Voltar</button>' : ''}${paquimetro(true)}<span>Desgaste de Peças</span></div>`;
+  el('cabecalho').innerHTML = `<div class="topo${st.tela !== 'lista' ? ' dentro' : ''}">${st.tela !== 'lista' ? '<button class="voltar" onclick="voltar()">‹ Voltar</button>' : ''}<div class="marca">${paquimetro(true)}<span>Desgaste de Peças</span></div></div>`;
   const app = el('app'); app.className = st.tela === 'peca' ? 'larga' : '';
   let h = '';
   if (st.demo) h += `<div class="demo">Você está no exemplo, com peças inventadas. Nada aqui é salvo.<button class="btn" onclick="sairDemo()">✕ Sair do exemplo</button></div>`;
