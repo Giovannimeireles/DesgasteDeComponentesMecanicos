@@ -1,3 +1,4 @@
+// Testes automáticos da conta de previsão do app Desgaste de Peças. Uso: node testes/teste_motor.js
 // Testes do motor de previsão. Rodar: node testes/teste_motor.js   (sem dependências)
 // O motor é lido direto de app/index.html: o que é testado aqui é o mesmo código que roda no app.
 const assert = require('assert');
