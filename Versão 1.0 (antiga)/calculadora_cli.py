@@ -1,5 +1,5 @@
 # VERSÃO 1.0 (ORIGINAL) — Calculadora de desgaste de dente de engrenagem de transportador metálico.
-# Mantida apenas como referência histórica. A versão atual é o app web (app.py).
+# Mantida apenas como referência histórica. A versão atual é o app web (pasta app).
 
 import numpy as np
 import matplotlib.pyplot as plt
