@@ -163,7 +163,7 @@ let demo = false, carregado = false;
 let falha = null;                           // por que os dados não carregaram: 'rede' | 'limite' | 'codigo' | texto do servidor
 let copiaDe = null;                         // sem internet: data e hora da cópia que está sendo mostrada
 const noServidor = location.protocol.startsWith('http');
-const CHAVE_LOCAL = 'desgaste_ativos_v2', CHAVE_COPIA = 'desgaste_copia', CHAVE_RASCUNHO = 'desgaste_rascunho';
+const CHAVE_LOCAL = 'desgaste_pecas', CHAVE_COPIA = 'desgaste_copia', CHAVE_RASCUNHO = 'desgaste_rascunho';
 const lerLS = k => { try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } };
 const gravarLS = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
 const lerJSON = k => { try { return JSON.parse(lerLS(k)); } catch(e) { return null; } };
