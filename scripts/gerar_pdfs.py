@@ -88,7 +88,7 @@ h1{font-size:23pt;line-height:1.15;color:#181897;margin-bottom:2.5mm}h2{font-siz
 table{border-collapse:collapse;width:100%;font-size:11pt}td,th{border-bottom:.3mm solid #D5D9EA;padding:2.4mm 2mm;text-align:left;vertical-align:top}th{color:#181897}
 .cor{display:inline-block;padding:1mm 3mm;border-radius:2mm;color:#fff;font-weight:700;white-space:nowrap}
 .capa{background:#181897;color:#fff;padding:0}.capa h1{color:#fff;font-size:34pt}.fig{width:100%;display:block}.lk{color:#181897;font-weight:700;word-break:break-all}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.card{border:.4mm solid #C9CEE6;border-radius:3mm;padding:4mm}.card svg{width:100%;height:46mm;display:block;border-radius:2mm}.card b{color:#181897;font-size:12.5pt}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5mm}.card{border:.4mm solid #C9CEE6;border-radius:3mm;padding:4mm}.card svg{width:100%;height:46mm;display:block;border-radius:2mm}.card b{color:#181897;font-size:12.5pt}
 """
 CORES = [("#1B7F33", "✓ OK", "Está longe do limite. Meça de novo na data indicada."), ("#B45309", "! Trocar em breve", "Programe a troca e compre a peça."),
          ("#B91C1C", "✕ TROCAR JÁ", "Passou do limite ou falta muito pouco."), ("#4B5563", "? Meça de novo", "Ainda faltam medidas para calcular, ou a medida está atrasada.")]
@@ -108,7 +108,7 @@ def guia(svgs):
 <h1>Guia de utilização</h1><p style='font-size:17pt;margin-top:3mm'>App Desgaste de Peças</p><div style='width:40mm;height:2mm;background:#8CC919;margin:9mm 0'></div>
 <p style='font-size:14pt;max-width:135mm'>Aprenda a registrar as medidas de uma peça e saber até quando programar a troca. Cada ação está circulada e numerada na tela.</p></div>
 <div style='position:absolute;bottom:0;left:0;right:0;background:#fff;color:#1B1F3B;padding:13mm 20mm;display:flex;gap:10mm;align-items:center'><img src='{qr(LINK)}' style='width:40mm;height:40mm'>
-<div><b style='font-size:15pt;color:#181897'>Abra o app agora</b><p style='margin:2mm 0'>Aponte a câmera do celular para o código ou digite:</p><p class='lk' style='font-size:12pt'>{LINK}</p><p style='margin-top:2mm;color:#3B415E'>Não precisa instalar nada nem criar conta.</p></div></div></section>"""
+<div><b style='font-size:15pt;color:#181897'>Abra o app agora</b><p style='margin:2mm 0'>Aponte a câmera do celular para o código ou digite:</p><p class='lk' style='font-size:11pt;white-space:nowrap'>{LINK}</p><p style='margin-top:2mm;color:#3B415E'>Não precisa instalar nada nem criar conta.</p></div></div></section>"""
     P = [("Antes de começar", f"""<p class='sub'>Deixe o app a um toque de distância e lembre da segurança.</p>
 <div class='cards'><div class='card'><b>Celular Android (Chrome)</b><p style='margin-top:2mm'>1. Abra o link.<br>2. Toque nos três pontinhos <b>⋮</b> no canto.<br>3. Toque em <b>Adicionar à tela inicial</b>.</p></div>
 <div class='card'><b>iPhone (Safari)</b><p style='margin-top:2mm'>1. Abra o link.<br>2. Toque em <b>Compartilhar</b> (quadrado com seta).<br>3. Toque em <b>Adicionar à Tela de Início</b>.</p></div></div>
@@ -153,8 +153,8 @@ def apresentacao():
         ("Dias ou horas de uso", f"""<div class='duas'><div class='t'><table><tr><th></th><th>Por dias</th><th>Por horas de uso</th></tr><tr><td><b>Conta</b></td><td>todos os dias, até com a máquina parada</td><td>só a máquina trabalhando</td></tr><tr><td><b>Melhor para</b></td><td>máquina que quase não para</td><td>máquina que para com frequência</td></tr><tr><td><b>Precisão</b></td><td>boa</td><td><b>melhor</b></td></tr></table>
 <div class='cx v'><b>Não precisa de horímetro.</b> A primeira medida vira a hora 0. Depois, basta dizer quantas horas a máquina trabalhou desde a última medida. O app já sugere o número.</div></div><img src='{img('fig7_dias_horas.png')}' style='width:150mm'></div>"""),
         ("O que o app não faz", """<div class='cards' style='grid-template-columns:1fr 1fr 1fr'>""" + "".join(f"<div class='card'><b>{t}</b><p style='margin-top:1.5mm'>{d}</p></div>" for t, d in [("Não garante a data", "É uma estimativa a partir das medidas. O pior caso é uma margem de segurança."), ("Não prevê quebra repentina", "Trinca, fadiga, impacto e travamento ficam fora da conta."), ("Não adivinha mudanças", "Se mudar carga, material ou lubrificação, é preciso medir de novo."), ("Não corrige medida ruim", "Meça sempre no mesmo ponto, com a peça limpa."), ("Não tem login por pessoa", "Quem abre o link vê e edita a mesma lista. Não registre informação sigilosa."), ("Não salva sem internet", "O que foi digitado fica no celular até o sinal voltar.")]) + """</div><div class='cx' style='margin-top:7mm;font-size:12.5pt'>O app <b>apoia</b> a decisão. Ele não substitui a inspeção, o limite do fabricante, o plano de manutenção nem as regras de segurança.</div>"""),
-        ("Para conhecer", f"""<div class='cards'><div class='card' style='display:flex;gap:7mm;align-items:center;padding:8mm'><img src='{qr(LINK + '/?exemplo')}' style='width:44mm;height:44mm'><div><b>Veja com peças de exemplo</b><p style='margin:2mm 0'>Abra sem medo: são peças inventadas e nada é salvo.</p><p class='lk'>{LINK}/?exemplo</p></div></div>
-<div class='card' style='display:flex;gap:7mm;align-items:center;padding:8mm'><img src='{qr(REPO)}' style='width:44mm;height:44mm'><div><b>Código e documentação</b><p style='margin:2mm 0'>A conta explicada passo a passo e um modelo para criar outros apps.</p><p class='lk'>{REPO}</p></div></div></div>
+        ("Para conhecer", f"""<div class='cards'><div class='card' style='display:flex;gap:7mm;align-items:center;padding:8mm'><img src='{qr(LINK + '/?exemplo')}' style='width:36mm;height:36mm'><div><b>Veja com peças de exemplo</b><p style='margin:2mm 0'>Abra sem medo: são peças inventadas e nada é salvo.</p><p class='lk' style='font-size:10pt'>app.desgaste-componentes-mecanicos<br>.workers.dev/?exemplo</p></div></div>
+<div class='card' style='display:flex;gap:7mm;align-items:center;padding:8mm'><img src='{qr(REPO)}' style='width:36mm;height:36mm'><div><b>Código e documentação</b><p style='margin:2mm 0'>A conta explicada passo a passo e um modelo para criar outros apps.</p><p class='lk' style='font-size:10pt'>github.com/Giovannimeireles/<br>DesgasteDeComponentesMecanicos</p></div></div></div>
 <h2>Do que ele é feito</h2><table><tr><th>Parte</th><th>Serviço</th></tr><tr><td>Página e servidor</td><td>Cloudflare Workers</td></tr><tr><td>Banco de dados</td><td>Cloudflare D1</td></tr><tr><td>Código-fonte</td><td>GitHub</td></tr></table><p style='margin-top:8mm'>Desenvolvido por <b>Giovanni Meireles</b>.</p>""")]
     n = len(P) + 1
     return "@page{size:297mm 210mm;margin:0}.pg{width:297mm;height:210mm;padding:24mm 15mm 14mm}.pg.capa{padding:0}h1{margin-bottom:6mm}body{font-size:13pt}table{font-size:12.5pt}", capa + "".join(pagina(t, c, i, n, D) for i, (t, c) in enumerate(P, 2))
@@ -221,9 +221,9 @@ async def main():
         await tela(pg, "troca", ["#trocaX input[type=date]", "button:has-text('Registrar troca')"], de="#trocaX", ate="button:has-text('Registrar troca')")
         # limpar o que foi criado
         await pg.evaluate("async()=>{for(const a of [...db.ativos])await excluir('Ativos',a.id)}")
-        for nome, (css, corpo) in (("Guia_de_Utilizacao", guia(svgs)), ("Apresentacao_do_App", apresentacao())):
+        for nome, titulo, (css, corpo) in (("Guia_de_Utilizacao", "Guia de utilização", guia(svgs)), ("Apresentacao_do_App", "Apresentação do app", apresentacao())):
             q = await b.new_page()
-            await q.set_content(f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>{nome.replace('_', ' ')}: Desgaste de Peças</title><style>{CSS}{css}</style></head><body>{corpo}</body></html>", wait_until="load")
+            await q.set_content(f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>{titulo}: Desgaste de Peças</title><style>{CSS}{css}</style></head><body>{corpo}</body></html>", wait_until="load")
             await q.wait_for_timeout(500)
             await q.pdf(path=str(RAIZ / f"{nome}.pdf"), print_background=True, prefer_css_page_size=True)
             print(nome, "ok")

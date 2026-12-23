@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#181897">
 <title>Desgaste de Peças</title>
@@ -457,13 +458,16 @@ function analisar(a, hj = hoje()){
   if (!c.medidas.length) { const m = c.todas[c.todas.length-1]; c = {todas: c.todas, medidas: [m], x: [0], y: [m.valor], dias: 0, fim: 0}; }
 
   let ritmoAnterior = null;
-  if (ant && ant.medidas.length > 1) { const k = ajustarReta(ant.x, ant.y.map(v => s*(v - r.nom))); ritmoAnterior = k && k.b; }
+  if (ant && ant.medidas.length > 1) { const k = ajustarReta(ant.x, ant.y.map(v => s*(v - r.nom))); ritmoAnterior = k && k.b;
+    // se a anterior gastava acelerando, a reta avisaria tarde: usa também a vida total prevista dela
+    const q = prever(ant.x, ant.y, a.nominal, a.limite, {minimo: minimoCurva(a), horizonte: horas ? 175200 : 7300});
+    if (k && q.previsto != null) ritmoAnterior = Math.max(k.b, s*(r.lim - ant.y[0])/(ant.fim + q.previsto)); }
   const p = prever(c.x, c.y, a.nominal, a.limite, {minimo: minimoCurva(a), horizonte: horas ? 175200 : 7300, ritmoAnterior});
   const hpdAnt = ant && ant.dias >= 1 && ant.fim > 0 ? ant.fim/ant.dias : null;
   const hpd = horas ? horasPorDia(c.fim, c.dias, hpdAnt || a.h_dia) : 1;           // no modo dias, 1 dia = 1 dia
   const ultima = diaDe(c.medidas[c.medidas.length-1].data), emDias = v => v == null ? null : ultima + v/hpd;
   Object.assign(r, {p, x: c.x, y: c.y, xl: c.fim, n: c.medidas.length, ultima, t0: diaDe(c.medidas[0].data), hpd,
-    aposTroca: ehInterv(c.medidas[0]), hpdMedido: horas && c.dias >= 1 && c.fim > 0,
+    aposTroca: ehInterv(c.medidas[0]), hpdAnterior: hpdAnt != null, hpdMedido: horas && c.dias >= 1 && c.fim > 0,
     dataPrev: emDias(p.previsto), dataPior: emDias(p.pior)});
   r.diasPior = r.dataPior == null ? null : r.dataPior - hj;
   r.status = situacao(p, r.dataPrev == null ? null : r.dataPrev - hj, r.diasPior);
@@ -797,7 +801,7 @@ const hDiaValido = v => { const n = num(v); return n > 0 && n <= 24 ? n : null; 
 function caixaTempo(r){
   const id = r.a.id;
   if (r.horas) return `<div class="caixa"><h2>Como o tempo é contado</h2><p>Contando por <b>horas de uso</b>. Máquina parada não conta.</p>
-    <p class="nota">${r.n ? `Hora 0: ${fmtData(r.t0)}, na ${r.aposTroca ? 'troca da peça' : 'primeira medida'}. O número do horímetro não importa. A máquina roda perto de ${fmt(r.hpd, 0)} h por dia${r.hpdMedido ? '' : r.a.h_dia ? ' (informado no cadastro)' : ' (sem informação, o app usa o mais seguro)'}.` : 'A primeira medida será a hora 0.'}</p></div>`;
+    <p class="nota">${r.n ? `Hora 0: ${fmtData(r.t0)}, na ${r.aposTroca ? 'troca da peça' : 'primeira medida'}. O número do horímetro não importa. A máquina roda perto de ${fmt(r.hpd, 0)} h por dia${r.hpdMedido ? '' : r.hpdAnterior ? ' (como na peça anterior)' : r.a.h_dia ? ' (informado no cadastro)' : ' (sem informação, o app usa o mais seguro)'}.` : 'A primeira medida será a hora 0.'}</p></div>`;
   let h = `<div class="caixa" id="tempo"><h2>Como o tempo é contado</h2><p>Contando por <b>dias corridos</b>: dias com a máquina parada também contam. Para mais precisão, conte por horas de uso.</p>`;
   if (!E.horas || E.horas.id !== id) return h + `<button class="btn" onclick="E.horas={id:'${id}',v:''};E.aviso='';render()">Mudar para horas de uso</button></div>`;
   return h + `<div class="rot">Quantas horas por dia a máquina costuma rodar?</div>${botoesHoras(E.horas.v, 'E.horas.v')}

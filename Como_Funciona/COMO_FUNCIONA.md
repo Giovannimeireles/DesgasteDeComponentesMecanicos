@@ -28,7 +28,9 @@ As duas estão exatamente na metade da vida, mesmo com medidas tão diferentes.
 
 **E a corrente?** Mede-se o comprimento de vários passos. O app transforma em porcentagem:
 
-$$\text{alongamento} = \frac{\text{comprimento medido} - \text{passos} \times \text{passo novo}}{\text{passos} \times \text{passo novo}} \times 100$$
+```math
+\text{alongamento} = \frac{\text{comprimento medido} - \text{passos} \times \text{passo novo}}{\text{passos} \times \text{passo novo}} \times 100
+```
 
 Exemplo: 10 passos de 152,4 mm deveriam dar 1.524 mm. Se a trena mostra 1.554 mm, a corrente alongou 1,97%.
 
@@ -40,7 +42,9 @@ Nenhuma medida é perfeita, então os pontos nunca caem certinhos em cima de uma
 
 Os traços laranja são os erros: a distância entre cada medida e a linha. O app eleva cada erro ao quadrado, para que erros grandes pesem mais, e soma tudo. A melhor linha é a que dá **a menor soma**. Esse método se chama **mínimos quadrados** e é o mesmo que o Excel usa na "linha de tendência".
 
-$$\text{soma dos erros} = \sum \left(w_{\text{medido}} - w_{\text{linha}}\right)^2$$
+```math
+\text{soma dos erros} = \sum \left(w_{\text{medido}} - w_{\text{linha}}\right)^2
+```
 
 ## 4. Reta ou curva?
 
@@ -71,7 +75,9 @@ Com 4 medidas ou mais há um terceiro teste: a curva precisa errar **bem menos**
 
 As três tendências cabem em uma fórmula só:
 
-$$w(t) = a + b\,t + c\,t^{\,p}$$
+```math
+w(t) = a + b\,t + c\,t^{\,p}
+```
 
 - **t** é o tempo desde a primeira medida, em dias ou horas;
 - **a** é o desgaste no começo da contagem;
@@ -85,7 +91,9 @@ O app só aceita b e c positivos ou zero. Isso garante que a linha **nunca volte
 
 Basta achar o tempo em que o desgaste da linha fica igual ao caminho total: **w(t) = L**. Na reta, isso é uma divisão:
 
-$$\text{tempo restante} = \frac{\text{o que falta gastar}}{\text{ritmo de desgaste}}$$
+```math
+\text{tempo restante} = \frac{\text{o que falta gastar}}{\text{ritmo de desgaste}}
+```
 
 Se faltam 3 mm e a peça gasta 0,5 mm por mês, restam 6 meses. Na curva, o ritmo muda o tempo todo, então o app procura o ponto por tentativas, dividindo o intervalo ao meio até acertar.
 
@@ -130,13 +138,17 @@ Peça nova: **100 mm**. Trocar em: **50 mm**. Três medidas:
 
 **Passo 3, a linha.** Os mínimos quadrados dão a = 0, b = 0 e c = 0,0001, com p = 2:
 
-$$w(t) = 0{,}0001\,t^2$$
+```math
+w(t) = 0{,}0001\,t^2
+```
 
 Conferindo: em 100 h dá 1 mm e em 200 h dá 4 mm. Certo.
 
 **Passo 4, o limite.** Quando w chega a 50?
 
-$$0{,}0001\,t^2 = 50 \ \Rightarrow\ t = \sqrt{500\,000} \approx 707 \text{ h}$$
+```math
+0{,}0001\,t^2 = 50 \ \Rightarrow\ t = \sqrt{500\,000} \approx 707 \text{ h}
+```
 
 Já se passaram 200 h, então a **previsão** é de mais **507 h**.
 
@@ -165,7 +177,7 @@ Para mostrar uma data, o app usa o ritmo da própria máquina. Se ela rodou 700 
 
 ![Ciclos](img/fig6_ciclos.png)
 
-Ao tocar em **Troquei a peça**, a contagem recomeça. As medidas antigas continuam guardadas, mas não entram na conta da peça nova. Enquanto a peça nova tem só uma medida, o app faz uma estimativa provisória pelo ritmo da anterior.
+Ao tocar em **Troquei a peça**, a contagem recomeça. As medidas antigas continuam guardadas, mas não entram na conta da peça nova. Enquanto a peça nova tem só uma medida, o app faz uma estimativa provisória pelo ritmo da anterior. Se a anterior gastava cada vez mais rápido, ele usa também a duração total prevista para ela, para não avisar tarde.
 
 ## 10. O que define a cor
 

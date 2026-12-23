@@ -45,7 +45,8 @@ Exemplos: temperatura de mancal, vibração, vazamento de óleo, consumo de grax
 |---|---|
 | `GET /api/dados` | devolve tudo: `{ativos: [...], medicoes: [...]}` |
 | `POST /api/salvar` com `{aba, obj}` | cria ou atualiza um registro (`aba` = `Ativos` ou `Medicoes`) |
-| `POST /api/excluir` com `{aba, id}` | exclui um registro |
+| `POST /api/excluir` com `{aba, id}` | manda um registro para a lixeira (some da tela, mas não é destruído) |
+| `GET /api/saude` | diz se o app e o banco estão no ar |
 
 ## Reaproveitar só a conta, em Python
 

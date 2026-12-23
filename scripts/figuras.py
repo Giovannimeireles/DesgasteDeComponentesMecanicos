@@ -100,7 +100,7 @@ fig, axs = plt.subplots(1, 2, figsize=(10.4, 4.1), sharey=True)
 for ax, meio, tit, cor in ((axs[0], 28.02, "Quase nada de barriga: reta", AZUL), (axs[1], 29.0, "Barriga grande: curva", VERM)):
     t = np.array([0, 50, 100.0]); y = np.array([30, meio, 26])
     ax.plot([0, 100], [30, 26], "--", color=CINZA, lw=1.8)
-    if meio > 29:
+    if meio >= 29:
         a, b, c = curva(t, 30 - y, 2); x = np.linspace(0, 100, 100); ax.plot(x, 30 - (a + b * x + c * x**2), color=cor, lw=3)
         ax.annotate("", (50, 29.0), (50, 28), arrowprops=dict(arrowstyle="<->", color=LARANJA, lw=2.5))
         ax.text(47, 27.15, "barriga = 1 mm\n(25% do desgaste)", color="#B35F00", weight="bold", ha="right"); ax.annotate("", (49.4, 28.4), (36, 27.75), arrowprops=dict(arrowstyle="-", color=LARANJA))

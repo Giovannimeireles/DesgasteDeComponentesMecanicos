@@ -41,13 +41,17 @@ A versão curta está aqui. A versão explicada, com figuras e um exemplo resolv
 
 **1. Transformar medida em desgaste.** O desgaste $w$ é quanto a peça já andou da medida nova em direção ao limite. A mesma conta vale para peça que afina, folga que cresce e corrente que alonga.
 
-$$w = |\text{medida} - \text{nova}| \qquad\qquad L = |\text{limite} - \text{nova}|$$
+```math
+w = |\text{medida} - \text{nova}| \qquad\qquad L = |\text{limite} - \text{nova}|
+```
 
 A peça é nova quando $w = 0$ e chega no limite quando $w = L$.
 
 **2. Encontrar a linha que melhor passa pelas medidas**, pelo método dos **mínimos quadrados**: entre todas as linhas possíveis, fica a que deixa a menor soma dos erros ao quadrado.
 
-$$w(t) = a + b\,t + c\,t^{\,p} \qquad\text{com } b \ge 0 \text{ e } c \ge 0$$
+```math
+w(t) = a + b\,t + c\,t^{\,p} \qquad\text{com } b \ge 0 \text{ e } c \ge 0
+```
 
 | Tendência | Valor de $c$ e $p$ | O que significa |
 |---|---|---|
@@ -59,11 +63,13 @@ $$w(t) = a + b\,t + c\,t^{\,p} \qquad\text{com } b \ge 0 \text{ e } c \ge 0$$
 
 **3. Decidir se é reta ou curva**, a partir de **3 medidas**. O app liga a primeira à última medida e vê quanto as do meio fogem dessa linha. Se fogem mais de 5% do desgaste já medido, e mais do que um erro normal de instrumento, é curva.
 
-**4. Achar quando chega no limite.** O tempo previsto $t^*$ é aquele em que $w(t^*) = L$. O tempo restante é $t^*$ menos o tempo da última medida.
+**4. Achar quando chega no limite.** O tempo previsto $t_f$ é aquele em que $w(t_f) = L$. O tempo restante é $t_f$ menos o tempo da última medida.
 
 **5. Calcular o pior caso.** Previsão nenhuma é exata, então o app avisa pela data mais cedo entre três contas:
 
-$$T_{\text{pior}} = \min\left(\frac{T_{\text{previsto}}}{F},\ \ \frac{L - w}{\text{ritmo recente}},\ \ \frac{L - w}{\text{ritmo médio}}\right) \qquad F = \begin{cases}1{,}5 & \text{até 4 medidas}\\ 1{,}25 & \text{5 ou mais}\end{cases}$$
+```math
+T_{\text{pior}} = \min\left(\frac{T_{\text{previsto}}}{F},\ \ \frac{L - w}{\text{ritmo recente}},\ \ \frac{L - w}{\text{ritmo médio}}\right) \qquad F = \begin{cases}1{,}5 & \text{até 4 medidas}\\ 1{,}25 & \text{5 ou mais}\end{cases}
+```
 
 ![Previsão e pior caso](Como_Funciona/img/fig5_pior_caso.png)
 
