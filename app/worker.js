@@ -99,7 +99,7 @@ const json = (obj, status = 200) =>
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SEGURANCA },
   });
-/** Plano grátis do D1: ao passar do limite diário, as consultas falham até a virada do dia em UTC (21h de Brasília). */
+/** Ao passar do limite diário do banco, as consultas falham até a virada do dia em UTC (21h de Brasília). */
 function respostaErro(e) {
   const msg = String((e && e.message) || e);
   if (/free tier|daily .*limit/i.test(msg)) return json({ erro: 'limite' }, 503);
