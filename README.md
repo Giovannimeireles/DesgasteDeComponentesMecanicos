@@ -1,71 +1,129 @@
-# ⚙️ Desgaste de Ativos
+# Desgaste de Componentes Mecânicos
 
-Aplicativo web que **prevê quando um componente vai atingir o limite de desgaste ou alongamento**, a partir de
-medições manuais feitas em campo.
+Aplicativo web que **avisa quando uma peça vai chegar no limite de desgaste ou de alongamento**, usando medidas simples feitas em campo com paquímetro, trena, ultrassom ou calibrador de folga.
 
-O mecânico ou inspetor mede a peça, digita o valor no celular, e o app mostra **quanto tempo falta**, **até quando
-programar a troca** e **quando medir de novo**.
+### 🔗 Abrir o app: **https://app.desgaste-componentes-mecanicos.workers.dev**
 
-> 🔗 **Link do app: https://desgaste-ativos.giovanni-meireles.workers.dev**
->
-> Este repositório guarda o **código-fonte** do app, para consulta e futuras modificações.
-> Quem usa no dia a dia só precisa do link acima: abre no navegador do celular ou do computador, sem instalar nada.
+Funciona no navegador do celular e do computador. Não precisa instalar nada.
 
-| Lista de peças | Medir | Como medir |
+📘 [Guia de utilização em PDF](Como_Funciona/Guia_de_Utilizacao.pdf) · 📄 [Apresentação do app em PDF](Como_Funciona/Apresentacao_do_App.pdf) · 🧮 [Como a conta funciona, passo a passo](Como_Funciona/COMO_FUNCIONA.md) · 🧩 [Como criar outros apps a partir deste](Como_Funciona/MODELO_PARA_NOVOS_APPS.md)
+
+| Lista de peças | Previsão da peça | Gráfico |
 |---|---|---|
-| ![](docs/img/lista.png) | ![](docs/img/medir.png) | ![](docs/img/como_medir.png) |
+| ![Lista de peças com a situação de cada uma](Como_Funciona/img/tela_lista.png) | ![Tela da peça com a data para programar a troca](Como_Funciona/img/tela_peca.png) | ![Gráfico com medidas, previsão e pior caso](Como_Funciona/img/tela_grafico.png) |
 
-## Como funciona para quem usa
+## Para que serve
 
-1. Abre o link e vê a **lista de peças**, cada uma com uma cor e uma palavra: 🟢 **OK** · 🟠 **Trocar em breve** · 🔴 **TROCAR JÁ** · ⚪ **Meça de novo**.
-2. **Toca na peça**: aparece a previsão numa frase e o **gráfico** (assim que houver 2 medidas).
-3. Informa a **data da medida** (sempre obrigatória), o **horímetro** (se a peça conta horas) e a **medida**, e toca em **Salvar**.
+Muitos componentes não têm sensor: dente de engrenagem, corrente, rolete, martelo de britador, bucha, chapa de desgaste. Normalmente alguém mede, anota e troca "no olho". O app guarda essas medidas e responde a três perguntas:
 
-Tudo numa tela só. Dentro de cada peça, links discretos: **Como medir?** (ilustração do método), **Troquei a peça**
-(pede a data da troca e recomeça a contagem), **Ver medidas** (histórico, com opção de apagar uma medida errada) e **Editar**.
+1. **Até quando** programar a troca?
+2. O desgaste está **constante, acelerando ou desacelerando**?
+3. **Quando medir de novo?**
 
-**Tempo da previsão — escolhido por peça no cadastro, e sempre mostrado na tela:**
-- **Dias corridos** (calendário): conta também os dias com a máquina parada. Para equipamento que roda quase sempre.
-- **Horas de operação** (horímetro): máquina parada não conta. Para equipamento que roda por turno ou para com frequência.
-  O app mostra *"Faltam 3.284 h de operação, cerca de 06/06/2027 se a máquina continuar rodando ~18 h por dia"*.
+## Como usar
 
-- Tipos: espessura, diâmetro, corrente (o mecânico digita o comprimento de 10 passos e o app calcula o alongamento),
-  folga e qualquer outra medida com limite.
-- Uma medida já fica salva; a partir da segunda, aparece a previsão.
-- **Baixar planilha (Excel)** no rodapé: todas as peças e medidas para os gestores.
-- Exemplo com dados fictícios para apresentação: abra o link com `?exemplo` no final.
+1. **Cadastre a peça:** nome, medida da peça nova e medida em que ela deve ser trocada (o limite).
+2. **Registre as medidas:** data e valor. O ideal é ter **no mínimo 3 medidas** por peça.
+3. **Siga a cor:**
 
-## Onde fica hospedado
+| Cor | O que fazer |
+|---|---|
+| 🟢 **OK** | Meça de novo na data indicada |
+| 🟠 **Trocar em breve** | Programe a troca e compre a peça |
+| 🔴 **TROCAR JÁ** | Passou do limite ou falta muito pouco |
+| ⚪ **Meça de novo** | Ainda faltam medidas para calcular |
 
-| Parte | Serviço | Custo |
+Tudo o que é registrado fica salvo na internet e aparece em qualquer aparelho que abrir o link.
+
+## A matemática por trás do app
+
+A versão curta está aqui. A versão explicada, com figuras e um exemplo resolvido à mão, está em [Como_Funciona](Como_Funciona/COMO_FUNCIONA.md).
+
+**1. Transformar medida em desgaste.** O desgaste $w$ é quanto a peça já andou da medida nova em direção ao limite. A mesma conta vale para peça que afina, folga que cresce e corrente que alonga.
+
+$$w = |\text{medida} - \text{nova}| \qquad\qquad L = |\text{limite} - \text{nova}|$$
+
+A peça é nova quando $w = 0$ e chega no limite quando $w = L$.
+
+**2. Encontrar a linha que melhor passa pelas medidas**, pelo método dos **mínimos quadrados**: entre todas as linhas possíveis, fica a que deixa a menor soma dos erros ao quadrado.
+
+$$w(t) = a + b\,t + c\,t^{\,p} \qquad\text{com } b \ge 0 \text{ e } c \ge 0$$
+
+| Tendência | Valor de $c$ e $p$ | O que significa |
 |---|---|---|
-| Site + servidor | Cloudflare Workers | Gratuito (sem "hibernar", abre na hora) |
-| Banco de dados | Cloudflare D1 | Gratuito (com backup automático de 7 dias) |
-| Código-fonte | GitHub (este repositório) | Gratuito |
+| **Reta** | $c = 0$ | gasta sempre no mesmo ritmo |
+| **Acelerando** | $p = 2$ (ou 3) | gasta cada vez mais rápido |
+| **Desacelerando** | $p = 1/2$ (ou 1/3) | gasta cada vez mais devagar |
 
-Opcional: um **código de acesso** para a equipe, configurado no painel do Cloudflare.
+![Os três formatos de desgaste](Como_Funciona/img/fig3_formatos.png)
 
-## Estrutura
+**3. Decidir se é reta ou curva**, a partir de **3 medidas**. O app liga a primeira à última medida e vê quanto as do meio fogem dessa linha. Se fogem mais de 5% do desgaste já medido, e mais do que um erro normal de instrumento, é curva.
+
+**4. Achar quando chega no limite.** O tempo previsto $t^*$ é aquele em que $w(t^*) = L$. O tempo restante é $t^*$ menos o tempo da última medida.
+
+**5. Calcular o pior caso.** Previsão nenhuma é exata, então o app avisa pela data mais cedo entre três contas:
+
+$$T_{\text{pior}} = \min\left(\frac{T_{\text{previsto}}}{F},\ \ \frac{L - w}{\text{ritmo recente}},\ \ \frac{L - w}{\text{ritmo médio}}\right) \qquad F = \begin{cases}1{,}5 & \text{até 4 medidas}\\ 1{,}25 & \text{5 ou mais}\end{cases}$$
+
+![Previsão e pior caso](Como_Funciona/img/fig5_pior_caso.png)
+
+**Exemplo com números.** Peça nova com 100 mm, trocar em 50 mm. Medidas a cada 100 h: 100, 99, 96, 91, 84 e 75 mm. O app reconhece que o desgaste está acelerando e prevê o limite em **707 h** de uso. Uma reta simples diria 1.067 h, tarde demais.
+
+### Dias ou horas?
+
+| | Por dias | Por horas de uso |
+|---|---|---|
+| Conta | todos os dias, até com a máquina parada | só a máquina trabalhando |
+| Melhor para | máquina que quase não para | máquina que para com frequência |
+| Precisão | boa | **melhor** |
+
+Por horas não é preciso ter horímetro. A **primeira medida vira a hora 0**, e depois basta informar quantas horas a máquina trabalhou desde a última medida.
+
+## Limitações
+
+Por transparência, o que o app **não** faz ou faz com restrições:
+
+- **É uma estimativa.** O app projeta para o futuro o que as medidas mostraram até agora. O pior caso é uma margem de segurança, não uma garantia.
+- **Depende da qualidade da medida.** Medir em pontos diferentes, com peça suja ou instrumento descalibrado muda a previsão.
+- **Poucas medidas, pouca certeza.** Com 1 medida não há previsão (só uma estimativa pelo ritmo da peça anterior, se houver). Com 2, só dá para supor uma reta. Com 3 ou 4, um erro de medição pode parecer curva; com 5 ou mais, isso fica bem mais raro.
+- **Não adivinha mudanças.** Se mudar a carga, o material, a velocidade ou a lubrificação, o ritmo muda. Meça de novo antes da data.
+- **Não prevê quebra repentina,** como trinca, fadiga, travamento ou impacto.
+- **O limite é informado por quem cadastra.** Se o valor estiver errado, o aviso também estará. Use o do fabricante ou o do plano de manutenção.
+- **As regras de curva foram testadas com dados simulados e um caso real.** Elas devem ser revistas conforme aparecerem mais medidas de campo.
+- **Não há login por pessoa.** Quem abre o link vê e edita a mesma lista. Não registre informação sigilosa.
+- **Precisa de internet para salvar.** Os serviços de hospedagem são de terceiros, têm limite de uso diário e podem ter instabilidade. Baixe a planilha de tempos em tempos como cópia.
+
+O app **apoia** a decisão. Ele não substitui a inspeção, a recomendação do fabricante, o plano de manutenção nem as regras de segurança. Antes de medir: máquina parada, bloqueada e etiquetada.
+
+## Onde cada parte roda
+
+| Parte | Serviço |
+|---|---|
+| Página e servidor | Cloudflare Workers |
+| Banco de dados | Cloudflare D1 |
+| Código-fonte | GitHub |
+
+## O que tem neste repositório
 
 ```
-app/index.html               tela do app (HTML + JavaScript, sem bibliotecas externas)
-app/worker.js                servidor: entrega a tela e guarda os dados no banco D1
-publicar/worker-completo.js  os dois juntos num arquivo só, para colar no painel do Cloudflare
-scripts/montar.mjs           gera o arquivo acima depois de qualquer alteração
-wrangler.toml                configuração para publicar pelo terminal (opcional)
-docs/PUBLICAR.md             como publicar e atualizar
-docs/COMO_FUNCIONA.md        como o cálculo funciona e onde mexer para alterar o app
-legado/                      primeira versão (script Python de terminal)
+app/index.html                tela, conta e gráfico (HTML e JavaScript, sem bibliotecas externas)
+app/worker.js                 servidor: entrega a tela, guarda e devolve os dados
+app/app-completo.js           os dois juntos num arquivo só (gerado, não edite)
+testes/teste_motor.js         testes automáticos da conta de previsão
+scripts/montar.mjs            gera o app-completo.js
+scripts/figuras.py            gera as figuras da documentação
+Como_Funciona/                explicação da conta, guia em PDF e modelo para novos apps
+Versão 1.0 (antiga)/          primeira versão, em Python, usada no terminal
 ```
 
-## Testar sem internet
+## Testar no seu computador
 
-Abra `app/index.html` direto no navegador (duplo clique). Funciona igual, mas os dados ficam salvos só naquele
-computador — bom para testar alterações.
+Baixe o repositório (**Code › Download ZIP**) e abra `app/index.html` com dois cliques. Tudo funciona, mas os dados ficam só no seu computador. É o jeito seguro de experimentar mudanças.
+
+Para conferir a conta depois de mexer nela: `node testes/teste_motor.js`.
 
 ---
 
-> As previsões são estimativas estatísticas baseadas nas medições informadas. Elas apoiam, mas não substituem, o
-> julgamento técnico, as recomendações do fabricante e o plano de manutenção.
+**Sobre as previsões:** as datas mostradas são calculadas a partir das medidas que as pessoas registram. Quanto mais medidas, e mais bem feitas, mais confiável é a data. Use o resultado como apoio, junto com a avaliação de quem conhece a máquina.
 
 Desenvolvido por **Giovanni Meireles**.
