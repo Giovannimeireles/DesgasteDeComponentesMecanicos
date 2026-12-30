@@ -95,7 +95,7 @@ Por transparência, o que o app **não** faz ou faz com restrições:
 - **Não adivinha mudanças.** Se mudar a carga, o material, a velocidade ou a lubrificação, o ritmo muda. Meça de novo antes da data.
 - **Não prevê quebra repentina,** como trinca, fadiga, travamento ou impacto.
 - **O limite é informado por quem cadastra.** Se o valor estiver errado, o aviso também estará. Use o do fabricante ou o do plano de manutenção.
-- **As regras de curva foram testadas com dados simulados e um caso real.** Elas devem ser revistas conforme aparecerem mais medidas de campo.
+- **As regras de curva foram testadas com dados simulados e um caso de referência.** Elas devem ser revistas conforme aparecerem mais medidas de campo.
 - **Não há login por pessoa.** Quem abre o link vê e edita a mesma lista. Não registre informação sigilosa.
 - **Precisa de internet para salvar.** Os serviços de hospedagem são de terceiros, têm limite de uso diário e podem ter instabilidade. Baixe a planilha de tempos em tempos como cópia.
 
@@ -118,6 +118,7 @@ app/app-completo.js           os dois juntos num arquivo só (gerado, não edite
 testes/teste_motor.js         testes automáticos da conta de previsão
 scripts/montar.mjs            gera o app-completo.js
 scripts/figuras.py            gera as figuras da documentação
+scripts/gerar_pdfs.py         gera os dois PDFs a partir das telas do app
 Como_Funciona/                explicação da conta, guia em PDF e modelo para novos apps
 Versão 1.0 (antiga)/          primeira versão, em Python, usada no terminal
 ```
