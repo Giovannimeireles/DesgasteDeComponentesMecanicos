@@ -25,6 +25,8 @@ Exemplos: temperatura de mancal, vibração, vazamento de óleo, consumo de grax
    temperatura: {nome:'Temperatura', un:'°C', sentido:1, ex:'Mancal, motor, redutor'},
    ```
    `sentido: 1` quer dizer que o valor **sobe** até o limite; `-1`, que **desce**; `0`, que pode ser qualquer um dos dois.
+
+   Acrescente o nome do tipo novo (aqui, `temperatura`) também na lista `tipo` do bloco `CAMPOS`, em `app/worker.js`. Sem isso, o servidor recusa a peça.
 4. **Troque os textos de ajuda** no bloco `COMO_MEDIR` e as cores no começo do `<style>`.
 5. **Troque a conta, se precisar.** Se o novo app não prevê nada (um checklist, por exemplo), basta não chamar o motor.
 6. **Junte tudo:** `node scripts/montar.mjs` cria `app/app-completo.js`.

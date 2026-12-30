@@ -3,3 +3,8 @@ node_modules/
 .dev.vars
 .DS_Store
 __pycache__/
+.env
+.env.*
+*.csv
+*.xlsx
+*.sqlite

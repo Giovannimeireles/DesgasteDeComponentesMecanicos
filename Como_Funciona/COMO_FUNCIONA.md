@@ -16,7 +16,7 @@ Você mede a peça de vez em quando. O app liga os pontos, continua a linha para
 
 Uma chapa **afina**. Uma folga **cresce**. Uma corrente **alonga**. Para usar a mesma conta em todos os casos, o app não trabalha com a medida, e sim com o **desgaste**: quanto a peça já andou desde que era nova.
 
-> **desgaste (w)** = diferença entre a medida atual e a medida da peça nova
+> **desgaste (w)** = diferença entre a medida atual e a medida da peça nova<br>
 > **caminho total (L)** = diferença entre o limite e a medida da peça nova
 
 | Peça | Nova | Agora | Limite | Desgaste w | Caminho L | Vida gasta (w ÷ L) |
@@ -217,7 +217,7 @@ Toda a tela, a conta e o gráfico ficam em `app/index.html`, em blocos com títu
 
 | Quero mudar... | Onde |
 |---|---|
-| tipos de peça | `TIPOS` e `COMO_MEDIR` |
+| tipos de peça | `TIPOS` e `COMO_MEDIR`; e a lista `tipo` de `CAMPOS`, em `app/worker.js` |
 | sensibilidade da curva, folgas do pior caso | `REGRA`, no começo do `MOTOR DE PREVISÃO` |
 | prazos das cores (7 e 30 dias, 80%) | função `situacao` |
 | cores da tela | variáveis no começo do `<style>` |

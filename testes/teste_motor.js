@@ -13,13 +13,13 @@ const perto = (v, alvo, tol = 1) => assert.ok(v != null && Math.abs(v - alvo) <=
 const mm = (t, y, nova, limite, op = {}) => prever(t, y, nova, limite, {minimo: minimoCurva({nominal: nova, limite, unidade: 'mm'}), horizonte: 175200, ...op});
 let semente = 999; const rnd = () => (semente = semente*16807 % 2147483647)/2147483647, ruido = a => (rnd() - .5)*2*a;
 
-/* ---- caso real do dono: 100, 99, 96, 91, 84, 75 mm a cada 100 h, troca em 50 mm (chega em ~707 h) */
-const H = [0, 100, 200, 300, 400, 500], Y = [100, 99, 96, 91, 84, 75], real = n => mm(H.slice(0, n), Y.slice(0, n), 100, 50);
-teste('real, 1 medida: sem previsão', () => { const p = real(1); assert.equal(p.modelo, 'sem previsão'); assert.equal(p.previsto, null); assert.equal(situacao(p, null, null), 'medir'); });
-teste('real, 2 medidas: reta e previsão inicial', () => { const p = real(2); assert.equal(p.modelo, 'reta'); perto(p.previsto, 4900); assert.ok(p.inicial); });
-teste('real, 3 medidas: já é curva (507 h; pior 338 h)', () => { const p = real(3); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 507.1); perto(p.pior, 338.1); assert.ok(!p.inicial); });
-teste('real, 4 medidas: 407 h; pior 271 h', () => { const p = real(4); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 407.1); perto(p.pior, 271.4); });
-teste('real, 6 medidas: 207 h; pior 166 h', () => { const p = real(6); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 207.1); perto(p.pior, 165.7); });
+/* ---- caso de referência: 100, 99, 96, 91, 84, 75 mm a cada 100 h, troca em 50 mm (chega em ~707 h) */
+const H = [0, 100, 200, 300, 400, 500], Y = [100, 99, 96, 91, 84, 75], ref = n => mm(H.slice(0, n), Y.slice(0, n), 100, 50);
+teste('referência, 1 medida: sem previsão', () => { const p = ref(1); assert.equal(p.modelo, 'sem previsão'); assert.equal(p.previsto, null); assert.equal(situacao(p, null, null), 'medir'); });
+teste('referência, 2 medidas: reta e previsão inicial', () => { const p = ref(2); assert.equal(p.modelo, 'reta'); perto(p.previsto, 4900); assert.ok(p.inicial); });
+teste('referência, 3 medidas: já é curva (507 h; pior 338 h)', () => { const p = ref(3); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 507.1); perto(p.pior, 338.1); assert.ok(!p.inicial); });
+teste('referência, 4 medidas: 407 h; pior 271 h', () => { const p = ref(4); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 407.1); perto(p.pior, 271.4); });
+teste('referência, 6 medidas: 207 h; pior 166 h', () => { const p = ref(6); assert.equal(p.modelo, 'acelerando'); perto(p.previsto, 207.1); perto(p.pior, 165.7); });
 
 /* ---- 3 medidas */
 teste('3 retas com ruído de 0,05 mm: continua reta', () => {
@@ -48,7 +48,7 @@ teste('mesma hora repetida: usa a média', () => perto(mm([0,100,100], [100,98.9
 teste('leitura repetida 1 h depois não dispara alarme', () => { const p = mm([0,100,200,201], [100,99,98,97.95], 100, 90); assert.equal(p.modelo, 'reta'); assert.ok(p.pior > 450); });
 teste('3 medidas, as 2 últimas coladas: não inventa curva', () => assert.equal(mm([0,100,101], [100,99.1,98.8], 100, 90).modelo, 'reta'));
 teste('fora de ordem dá o mesmo resultado', () => perto(mm([200,0,100], [98,100,99.5], 100, 90).previsto, mm([0,100,200], [100,99.5,98], 100, 90).previsto, 1e-6));
-teste('horímetro antigo (15.000 h) = hora 0 na 1ª medida', () => perto(mm(H.map(h => h + 15000), Y, 100, 50).previsto, real(6).previsto, 1e-3));
+teste('horímetro antigo (15.000 h) = hora 0 na 1ª medida', () => perto(mm(H.map(h => h + 15000), Y, 100, 50).previsto, ref(6).previsto, 1e-3));
 teste('entrada vazia ou com texto inválido não quebra', () => { assert.equal(mm([], [], 100, 90).modelo, 'sem previsão'); assert.equal(mm([0, NaN], [100, 99], 100, 90).n, 1); assert.equal(mm([0,1], [1,2], 5, 5).n, 0); });
 
 /* ---- ruído com muitas medidas */
@@ -77,7 +77,7 @@ teste('faltam 5 h e sem h/dia: usa 24 h/dia e dá vermelho (era "OK")', () => {
   assert.equal(situacao(p, p.previsto/hpd, p.pior/hpd), 'critico'); assert.equal(horasPorDia(112, 7, 24), 16); assert.equal(horasPorDia(500, 20, null), 24);
 });
 teste('curvas do gráfico: previsto e pior chegam no limite na hora certa, pior sempre à frente', () => {
-  const casos = [real(2), real(3), real(6), mm([0,100,200], [100,98,97.2], 100, 90), mm([0,100,200], [100,98.5,98.8], 100, 90), mm([0,100,200], [.25,.31,.42], .25, .8)];
+  const casos = [ref(2), ref(3), ref(6), mm([0,100,200], [100,98,97.2], 100, 90), mm([0,100,200], [100,98.5,98.8], 100, 90), mm([0,100,200], [.25,.31,.42], .25, .8)];
   const fim = [100,200,500,200,200,200], lim = [50,50,50,90,90,.8];
   casos.forEach((p, i) => {
     perto(p.curva(fim[i] + p.previsto), lim[i], 1e-3); perto(p.curvaPior(fim[i] + p.pior), lim[i], 1e-3);
